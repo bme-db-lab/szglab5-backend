@@ -39,7 +39,7 @@ module.exports = async () => {
     });
 
     const appointmentChoices = appointments.map((appointment) => ({
-      name: `${appointment.date} - ${appointment.StudentGroup.name} - ${appointment.StudentGroup.User.email_official}`,
+      name: `${appointment.date} - ${appointment.StudentGroup.name} - loc "${appointment.location}" - ${appointment.StudentGroup.User.email_official}`,
       value: appointment
     }));
 
