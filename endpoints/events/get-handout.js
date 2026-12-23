@@ -107,10 +107,13 @@ module.exports = async (req, res) => {
         await makeDir(studentFolderPath);
 
         const generatedFile = await generateHandoutPdf(handoutXml, basename, studentFolderPath);
+
+        logger.info(`Handout generated on the fly in: "${filePath}"`);
   
         res.sendFile(generatedFile);
         return;
       } catch (generationError) {
+        logger.info(`Error while generating "${filePath}" on the fly`);
         logger.info(generationError);
         throw new Error('Sheet generation failed');
       }
